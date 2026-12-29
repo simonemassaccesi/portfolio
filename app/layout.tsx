@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Poppins, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
+import FluidBackground from "@/components/FluidBackground";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "./context/ThemeContext";
 import { TransitionProvider } from "./context/TransitionContext";
 import PageTransition from "@/components/PageTransition";
-import ParticlesBackground from "@/components/ParticlesBackground";
+import SmoothScroll from "@/components/SmoothScroll";
 import { Analytics } from "@vercel/analytics/next";
 
 // ============================================
@@ -94,10 +95,11 @@ export const metadata: Metadata = {
 // Font Configuration
 // ============================================
 
-const poppins = Poppins({
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700"],
   display: "swap",
+  variable: "--font-archivo",
+  axes: ["wdth"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -129,23 +131,22 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${poppins.className} ${jetbrainsMono.variable}`}>
+      <body className={`${archivo.variable} ${jetbrainsMono.variable}`}>
         {/* Theme initialization script */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
 
         {/* App providers and components */}
         <ThemeProvider>
           <TransitionProvider>
-            <ParticlesBackground />
-            <Navbar />
-            <PageTransition>
-              <main className="relative mx-auto max-w-[2560px] px-4 lg:px-16 py-40 min-h-[calc(100dvh-100px)]">
-                {children}
-              </main>
-            </PageTransition>
+            <SmoothScroll>
+              <FluidBackground />
+              <Navbar />
+              <PageTransition />
+              {children}
+              <Footer />
+            </SmoothScroll>
           </TransitionProvider>
         </ThemeProvider>
-        <Footer />
         <Analytics />
       </body>
     </html>

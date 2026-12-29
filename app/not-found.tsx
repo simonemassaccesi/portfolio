@@ -1,37 +1,25 @@
+import { ArrowLeft } from "lucide-react";
 import TransitionLink from "@/components/TransitionLink";
-import { Home } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="mx-auto max-w-[2560px] px-4 lg:px-16 py-40 min-h-screen flex flex-col items-center justify-center text-center">
-      {/* Error Code */}
-      <h1
-        className="font-bold mb-4"
-        style={{ fontSize: "clamp(6rem, 20vw, 15rem)" }}
-      >
-        <span className="gradient-brand bg-clip-text text-transparent">
-          404
-        </span>
-      </h1>
-
-      {/* Message */}
-      <h2
-        className="text-light-primary font-semibold mb-4"
-        style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)" }}
-      >
+    <main className="flex min-h-[100dvh] flex-col justify-center px-[clamp(1rem,4vw,4rem)] pt-24 pb-16">
+      <h1 className="page-title">404</h1>
+      <h2 className="mt-8 text-[clamp(1.5rem,3vw,2.5rem)] font-semibold leading-tight">
         Page Not Found
       </h2>
-
-      <p className="text-light-secondary mb-8 max-w-md">
+      <p className="mt-4 max-w-md text-light-secondary">
         Oops! The page you're looking for doesn't exist or has been moved.
       </p>
-
-      {/* Back Home Button */}
       <TransitionLink
         href="/"
-        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl gradient-brand text-white font-semibold hover:opacity-90 transition-opacity"
+        className="group/link mt-10 inline-flex w-fit items-center gap-3 border-b border-[var(--line)] pb-2 font-jetbrains text-sm uppercase tracking-[0.12em] text-light-primary transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
       >
-        <Home size={20} />
+        <ArrowLeft
+          size={18}
+          aria-hidden="true"
+          className="transition-transform group-hover/link:-translate-x-1"
+        />
         Back to Home
       </TransitionLink>
     </main>
