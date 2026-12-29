@@ -2,12 +2,12 @@
 
 import {
   createContext,
-  useContext,
-  useState,
   useCallback,
-  ReactNode,
+  useContext,
+  useRef,
+  useState,
+  type ReactNode,
 } from "react";
-import { useRouter } from "next/navigation";
 
 // ============================================
 // Types
@@ -15,7 +15,9 @@ import { useRouter } from "next/navigation";
 
 interface TransitionContextType {
   isTransitioning: boolean;
+  pendingHref: string | null;
   startTransition: (href: string) => void;
+  completeTransition: () => void;
 }
 
 // ============================================
@@ -24,37 +26,33 @@ interface TransitionContextType {
 
 const TransitionContext = createContext<TransitionContextType | null>(null);
 
-// Transition duration must match PageTransition animation duration
-const TRANSITION_DURATION = 300; // ms
-
 // ============================================
 // Provider
 // ============================================
 
 export function TransitionProvider({ children }: { children: ReactNode }) {
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const router = useRouter();
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const busyRef = useRef(false);
 
-  const startTransition = useCallback(
-    (href: string) => {
-      // Trigger exit animation
-      setIsTransitioning(true);
+  const startTransition = useCallback((href: string) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setPendingHref(href);
+    setIsTransitioning(true);
+  }, []);
 
-      // Wait for exit animation to complete before navigating
-      setTimeout(() => {
-        router.push(href);
-
-        // Reset state after a brief delay to allow new page to mount
-        setTimeout(() => {
-          setIsTransitioning(false);
-        }, 100);
-      }, TRANSITION_DURATION);
-    },
-    [router],
-  );
+  const completeTransition = useCallback(() => {
+    if (!busyRef.current) return;
+    busyRef.current = false;
+    setPendingHref(null);
+    setIsTransitioning(false);
+  }, []);
 
   return (
-    <TransitionContext.Provider value={{ isTransitioning, startTransition }}>
+    <TransitionContext.Provider
+      value={{ isTransitioning, pendingHref, startTransition, completeTransition }}
+    >
       {children}
     </TransitionContext.Provider>
   );

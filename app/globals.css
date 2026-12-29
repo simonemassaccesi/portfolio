@@ -1,101 +1,80 @@
 @import "tailwindcss";
 
-html {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  background-color: #000000;
-}
-
-body {
-  overflow-x: hidden;
-  position: relative;
-  /* Light mode gradient */
-  background-color: #8bb3e8; /* ← Fallback light */
-  background-image: linear-gradient(
-    to bottom,
-    #8bb3e8 0%,
-    #9b88d4 25%,
-    #b894d8 50%,
-    #9b88d4 75%,
-    #8bb3e8 100%
-  );
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-
-/* Dark mode gradient */
-[data-theme='dark'] body {
-  background-color: #000000; /* ← Fallback dark */
-  background-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #160e27 25%,
-    #0f1b2d 50%,
-    #060030 75%,
-    #000000 100%
-  );
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: 100% 100%; /* ← Importante per Firefox! */
-}
+/* ========================================
+   BRAND TOKENS
+   ======================================== */
 
 @theme {
-  /* Colors Light Mode */
-  --color-light-bg: #ffffff;
-  --color-light-surface: #ffffff;
-  --color-light-text-primary: #1f2937;
-  --color-light-text-secondary: #4b5563;
-  --color-light-border: rgba(255, 255, 255, 0.15);
-  --color-light-accent: #3455ff;
-
-  /* Colors Dark Mode */
-  --color-dark-bg: #0f172a;
-  --color-dark-surface: #1e293b;
-  --color-dark-text-primary: #f1f5f9;
-  --color-dark-text-secondary: #cbd5e1;
-  --color-dark-border: rgba(255, 255, 255, 0.15);
-  --color-dark-accent: #3455ff;
-
-  /* Brand Gradient */
-  --gradient-brand: linear-gradient(to right, #3455ff, #96b1f8, #6bcbc6);
-  --gradient-brand-vertical: linear-gradient(to bottom, #3455ff, #96b1f8, #6bcbc6);
-
-  /* Font Family */
-  --font-jetbrains: var(--font-jetbrains);
+  --color-brand-blue: #3455ff;
+  --color-brand-celeste: #96b1f8;
+  --color-brand-acqua: #6bcbc6;
+  --font-sans: var(--font-archivo);
 }
 
 /* ========================================
    THEME VARIABLES (Switchable)
+   Dark (default) / Light
    ======================================== */
 
 :root {
-  --bg-primary: var(--color-light-bg);
-  --bg-surface: var(--color-light-surface);
-  --text-primary: var(--color-light-text-primary);
-  --text-secondary: var(--color-light-text-secondary);
-  --border-color: var(--color-light-border);
-  --accent: var(--color-light-accent);
+  --bg: #96b1f8;
+  --bg-surface: #a9c0fa;
+  --text: #05060f;
+  --text-secondary: #1b2240;
+  --line: rgba(5, 6, 15, 0.28);
+  --accent: #05060f;
+  --year: #05060f;
+  --brand-stops: #05060f, #1b2a7a;
+  --glitch-a: #3455ff;
+  --glitch-b: #f2f4fb;
+  /* Fluid background: three hex colors and intensity (0 = off, 1 = full) */
+  --fluid-a: #3455ff;
+  --fluid-b: #f2f4fb;
+  --fluid-c: #5b7cff;
+  --fluid-strength: 0.35;
 }
 
 [data-theme='dark'] {
-  --bg-primary: var(--color-dark-bg);
-  --bg-surface: var(--color-dark-surface);
-  --text-primary: var(--color-dark-text-primary);
-  --text-secondary: var(--color-dark-text-secondary);
-  --border-color: var(--color-dark-border);
-  --accent: var(--color-dark-accent);
+  --bg: #05060f;
+  --bg-surface: #0e1122;
+  --text: #f2f4fb;
+  --text-secondary: #a3abc2;
+  --line: rgba(242, 244, 251, 0.16);
+  --accent: #96b1f8;
+  --year: #3455ff;
+  --brand-stops: #3455ff, #96b1f8, #6bcbc6;
+  --glitch-a: #3455ff;
+  --glitch-b: #6bcbc6;
+  --fluid-a: #3455ff;
+  --fluid-b: #6bcbc6;
+  --fluid-c: #96b1f8;
+  --fluid-strength: 0.4;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--bg);
+}
+
+body {
+  overflow-x: clip;
+  position: relative;
+  /* No background here: it would cover the fluid, html already has it */
+  color: var(--text);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ========================================
    THEME-AWARE UTILITY CLASSES
+   (names kept: used by the legal pages)
    ======================================== */
 
 @utility bg-light-bg {
-  background-color: var(--bg-primary);
+  background-color: var(--bg);
 }
 
 @utility bg-light-surface {
@@ -103,7 +82,7 @@ body {
 }
 
 @utility text-light-primary {
-  color: var(--text-primary);
+  color: var(--text);
 }
 
 @utility text-light-secondary {
@@ -115,15 +94,15 @@ body {
 }
 
 @utility border-light {
-  border-color: var(--border-color);
+  border-color: var(--line);
 }
 
 @utility gradient-brand {
-  background-image: var(--gradient-brand);
+  background-image: linear-gradient(to right, var(--brand-stops));
 }
 
 @utility gradient-brand-vertical {
-  background-image: var(--gradient-brand-vertical);
+  background-image: linear-gradient(to bottom, var(--brand-stops));
 }
 
 @utility font-jetbrains {
@@ -131,37 +110,28 @@ body {
 }
 
 /* ========================================
-   HERO SECTION
+   TITLES
+   Archivo 700, stretch 125%, line-height 0.95, tracking -0.03em
    ======================================== */
 
 .hero-title {
   font-size: clamp(2.5rem, 7vw, 10rem);
-  line-height: 1.1;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-stretch: 125%;
 }
 
-/* ========================================
-   PAGE TITLE
-   ======================================== */
-
 .page-title {
-  font-size: clamp(3.5rem, 6vw, 6rem);
+  font-size: clamp(min(13.4vw, 3rem), 11vw, 11rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-stretch: 125%;
 }
 
 .page-subtitle {
-  font-size: clamp(1rem, 1.2vw, 1.5rem);
-}
-
-/* ========================================
-   NO SCROLLBAR
-   ======================================== */
-
-html {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-::-webkit-scrollbar {
-  display: none;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
 }
 
 /* ========================================
@@ -171,11 +141,9 @@ html {
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(20px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -183,14 +151,224 @@ html {
   animation: fade-in 0.5s ease-out;
 }
 
-/* ========================================
-   SCROLL ANIMATIONS
-   ======================================== */
-
-.gsap-reveal {
-  opacity: 0;
+/* The intro text is revealed by the scroll sequence */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro {
+    opacity: 0;
+  }
 }
 
-.gsap-reveal-complete {
-  opacity: 1;
+/* Reduced motion: no sticky sequence. One screen with logo and name,
+   then the intro text as a normal blue block */
+@media (prefers-reduced-motion: reduce) {
+  .hero-section,
+  .hero-sticky {
+    height: auto;
+  }
+  .hero-sticky {
+    position: relative;
+    padding-top: 100dvh;
+  }
+  .hero-stage,
+  .hero-name {
+    top: 0;
+    bottom: auto;
+    height: 100dvh;
+    align-content: flex-end;
+  }
+  .hero-intro {
+    position: relative;
+    padding-block: clamp(6rem, 14vw, 12rem);
+    background-color: #3455ff;
+  }
+}
+
+/* ========================================
+   SKILLS LIST
+   Rows fill with blue from the bottom on hover, focus, or .is-active
+   ======================================== */
+
+.skill-row {
+  position: relative;
+}
+
+.skill-row .skill-row-fill {
+  position: absolute;
+  inset: 0;
+  background-color: #3455ff;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skill-row .skill-row-inner {
+  position: relative;
+}
+
+.skill-row .skill-row-name,
+.skill-row .skill-row-icon {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.skill-row:hover .skill-row-fill,
+.skill-row.is-active .skill-row-fill {
+  transform: scaleY(1);
+}
+
+.skill-row:hover .skill-row-name,
+.skill-row.is-active .skill-row-name {
+  transform: translateX(0.75rem);
+}
+
+.skill-row:hover .skill-row-name,
+.skill-row.is-active .skill-row-name {
+  color: #ffffff;
+}
+
+.skill-row:hover .skill-row-icon,
+.skill-row.is-active .skill-row-icon {
+  color: #ffffff;
+}
+
+
+
+/* ========================================
+   CONTACT FORM
+   Hairline inputs, colored state + text
+   ======================================== */
+
+.contact-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0.625rem 0;
+  color: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.contact-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.contact-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.contact-field-error .contact-input {
+  border-bottom-color: #b91c1c;
+}
+
+.contact-field-valid .contact-input {
+  border-bottom-color: #15803d;
+}
+
+[data-theme="dark"] .contact-field-error .contact-input {
+  border-bottom-color: #f87171;
+}
+
+[data-theme="dark"] .contact-field-valid .contact-input {
+  border-bottom-color: #4ade80;
+}
+
+.contact-status-valid {
+  color: #15803d;
+}
+
+.contact-status-error {
+  color: #b91c1c;
+}
+
+[data-theme="dark"] .contact-status-valid {
+  color: #4ade80;
+}
+
+[data-theme="dark"] .contact-status-error {
+  color: #f87171;
+}
+
+/* Contact toasts */
+
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: calc(100vw - 2rem);
+  padding: 1rem 1.5rem;
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.toast-success {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.toast-error {
+  background-color: #b91c1c;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .toast-success {
+  background-color: #4ade80;
+  color: #05060f;
+}
+
+[data-theme="dark"] .toast-error {
+  background-color: #f87171;
+  color: #05060f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+/* ========================================
+   GLITCH TEXT
+   Brief color split, played together with the scramble
+   ======================================== */
+
+@keyframes glitch {
+  0%,
+  100% {
+    transform: none;
+    text-shadow: none;
+  }
+  20% {
+    transform: translate(-1px, 1px);
+    text-shadow: 2px 0 var(--glitch-a), -2px 0 var(--glitch-b);
+  }
+  45% {
+    transform: translate(1px, -1px) skewX(-8deg);
+    text-shadow: -3px 0 var(--glitch-a), 2px 0 var(--glitch-b);
+  }
+  70% {
+    transform: translate(-1px, 0);
+    text-shadow: 1px 0 var(--glitch-a), -2px 0 var(--glitch-b);
+  }
+}
+
+.glitch-text {
+  display: inline-block;
+  white-space: pre;
+}
+
+.glitch-text.is-glitching {
+  animation: glitch 0.4s steps(2, jump-none);
+}
+
+/* Flat hero logo (no 3D): darker on the light theme */
+:root:not([data-theme='dark']) .hero-flat-logo {
+  filter: brightness(0.32) saturate(1.6);
 }

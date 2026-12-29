@@ -20,6 +20,16 @@ export default function AnimatedLogo({ onComplete }: AnimatedLogoProps) {
   useEffect(() => {
     if (isTransitioning) return;
 
+    // Reduced motion: show the logo right away
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set([superioreRef.current, inferioreRef.current], {
+        x: 0,
+        opacity: 1,
+      });
+      onComplete?.();
+      return;
+    }
+
     const tl = gsap.timeline({ onComplete });
 
     // --- INITIAL STATE ---
