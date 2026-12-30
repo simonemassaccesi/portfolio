@@ -135,7 +135,10 @@ export default function Contact() {
     isFieldValid("email", formData.email) &&
     isFieldValid("message", formData.message);
 
-  const getFieldStatus = (field: keyof FormData, value: string): FieldStatus => {
+  const getFieldStatus = (
+    field: keyof FormData,
+    value: string,
+  ): FieldStatus => {
     const trimmed = value.trim();
     if (trimmed !== "" && isFieldValid(field, value)) {
       return { kind: "valid", text: "Looks good" };
@@ -149,10 +152,7 @@ export default function Contact() {
     return null;
   };
 
-  const getFieldClass = (
-    field: keyof FormData,
-    value: string,
-  ): string => {
+  const getFieldClass = (field: keyof FormData, value: string): string => {
     const status = getFieldStatus(field, value);
     if (status?.kind === "valid") return "contact-field-valid";
     if (status?.kind === "error") return "contact-field-error";
@@ -301,7 +301,9 @@ export default function Contact() {
                   key={contact.title}
                   data-contact-row
                   className={`grid gap-2 border-t border-light py-6 ${
-                    isEmail ? "" : "sm:grid-cols-[7.5rem_1fr] sm:items-baseline sm:gap-6"
+                    isEmail
+                      ? ""
+                      : "sm:grid-cols-[7.5rem_1fr] sm:items-baseline sm:gap-6"
                   }`}
                 >
                   <span className="flex items-center gap-2 font-jetbrains text-sm uppercase tracking-[0.12em] text-light-secondary">
@@ -311,8 +313,16 @@ export default function Contact() {
                   {contact.href ? (
                     <a
                       href={contact.href}
-                      target={contact.href.startsWith("mailto:") ? undefined : "_blank"}
-                      rel={contact.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                      target={
+                        contact.href.startsWith("mailto:")
+                          ? undefined
+                          : "_blank"
+                      }
+                      rel={
+                        contact.href.startsWith("mailto:")
+                          ? undefined
+                          : "noopener noreferrer"
+                      }
                       className={`[overflow-wrap:anywhere] font-semibold leading-snug text-light-primary underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] ${
                         isEmail
                           ? "text-[clamp(1.2rem,2vw,2rem)]"
@@ -370,7 +380,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={isLoading}
-              className="mt-2 w-full bg-[#3455ff] py-4 px-6 font-jetbrains text-sm uppercase tracking-[0.12em] text-white font-bold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
+              className="mt-2 w-full bg-[#3455ff] py-4 px-6 rounded-md font-jetbrains text-sm uppercase tracking-[0.12em] text-white font-bold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
             >
               {isLoading ? "Sending..." : "Send Message"}
             </button>

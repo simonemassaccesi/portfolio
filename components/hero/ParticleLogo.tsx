@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { getLogoY } from "@/lib/logoPosition";
 import { sampleLogo, type LogoPoints } from "./sampleLogo";
 import { vertexShader, fragmentShader } from "./particleShaders";
 
@@ -13,8 +14,6 @@ const VISIBLE_HEIGHT = 2 * CAMERA_Z * Math.tan((FOV * Math.PI) / 360); // ~4.142
 const LOGO_WIDTH = 3.25;
 // Particle size, relative to the canvas height
 const PARTICLE_SIZE = 0.017;
-// Logo center at 31% from the top of the visible area:
-const CENTER_Y = (0.5 - 0.31) * VISIBLE_HEIGHT; // ~0.79
 
 interface ParticleLogoProps {
   progressRef: React.RefObject<number>;
@@ -96,6 +95,8 @@ function Points({
   // Starts on the current theme, then follows it with an animation
   const lightRef = useRef(light ? 1 : 0);
 
+  const logoY = getLogoY(size.width, size.height);
+  const centerY = (0.5 - logoY) * VISIBLE_HEIGHT;
   const scale = Math.min(
     0.58,
     (0.8 * (VISIBLE_HEIGHT * (size.width / size.height))) / LOGO_WIDTH,
@@ -182,10 +183,10 @@ function Points({
       : Math.max(0, lightRef.current - step);
     uniforms.uLight.value = lightRef.current;
 
-    // Same circle as the CSS clip-path "circle(r% at 50% 31%)", in device pixels
+    // Same circle as the CSS clip-path of the blue layer, in device pixels
     uniforms.uBlue.value.set(
       size.width * 0.5 * dpr,
-      size.height * (1 - 0.31) * dpr,
+      size.height * (1 - logoY) * dpr,
       ((blueRadiusRef.current ?? 0) / 100) * (Math.hypot(size.width, size.height) / Math.SQRT2) * dpr,
     );
 
@@ -196,11 +197,11 @@ function Points({
     smooth.y += (target.y - smooth.y) * k;
 
     // Pointer position in group-local coordinates (group is scaled).
-    uniforms.uMouse.value.set(smooth.x / scale, (smooth.y - CENTER_Y) / scale);
+    uniforms.uMouse.value.set(smooth.x / scale, (smooth.y - centerY) / scale);
   });
 
   return (
-    <group position={[0, CENTER_Y, 0]} scale={scale}>
+    <group position={[0, centerY, 0]} scale={scale}>
       <points frustumCulled={false} geometry={geometry} material={material} />
     </group>
   );

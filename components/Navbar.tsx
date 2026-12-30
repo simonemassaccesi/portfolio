@@ -8,6 +8,7 @@ import GlitchText from "./GlitchText";
 import { useTheme } from "@/app/context/ThemeContext";
 import { useLenis } from "@/components/SmoothScroll";
 import { gsap } from "@/lib/gsap";
+import Image from "next/image";
 
 const navLinks = [
   { href: "/skills", label: "Skills" },
@@ -78,7 +79,14 @@ export default function Navbar() {
       gsap.fromTo(
         items,
         { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, delay: 0.2, ease: "power3.out" },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.5,
+          stagger: 0.06,
+          delay: 0.2,
+          ease: "power3.out",
+        },
       );
     }
 
@@ -131,84 +139,96 @@ export default function Navbar() {
 
   return (
     <>
-    <header
-      inert={menuOpen}
-      onFocusCapture={() => setHidden(false)}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        hidden ? "-translate-y-full" : "translate-y-0"
-      } ${
-        atTop
-          ? "border-b border-transparent"
-          : "border-b border-[var(--line)] bg-[var(--bg)]"
-      }`}
-    >
-      <div
-        className="mx-auto flex h-16 md:h-20 items-center justify-between px-[clamp(1rem,4vw,4rem)] text-[var(--text)]"
+      <header
+        inert={menuOpen}
+        onFocusCapture={() => setHidden(false)}
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          hidden ? "-translate-y-full" : "translate-y-0"
+        } ${
+          atTop
+            ? "border-b border-transparent"
+            : "border-b border-[var(--line)] bg-[var(--bg)]"
+        }`}
       >
-        {/* SM logo */}
-        <TransitionLink
-          href="/"
-          aria-label="Simone Massaccesi — home"
-          className="font-bold uppercase leading-none tracking-[-0.03em] text-xl md:text-2xl [font-stretch:125%] transition-colors"
-        >
-          SM
-        </TransitionLink>
+        <div className="mx-auto flex h-16 md:h-20 items-center justify-between px-[clamp(1rem,4vw,4rem)] text-[var(--text)]">
+          {/* SM logo */}
+          <TransitionLink
+            href="/"
+            aria-label="Simone Massaccesi — home"
+            className="transition-opacity hover:opacity-70"
+          >
+            <Image
+              src="/images/logo/logo.png"
+              alt=""
+              width={416}
+              height={384}
+              loading="eager"
+              sizes="52px"
+              className="h-10 w-auto [html:not([data-theme=dark])_&]:brightness-0 md:h-12"
+            />
+          </TransitionLink>
 
-        {/* Desktop nav */}
-        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 lg:gap-8">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <TransitionLink
-                key={link.href}
-                href={link.href}
-                aria-label={link.label}
-                aria-current={isActive ? "page" : undefined}
-                className={`relative pb-1 font-jetbrains text-[clamp(1rem,0.8vw,1.25rem)] uppercase tracking-[0.12em] transition-opacity hover:opacity-100 ${
-                  isActive
-                    ? "opacity-100 after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:bg-[var(--accent)]"
-                    : "opacity-70"
-                }`}
-              >
-                <GlitchText text={link.label} />
-              </TransitionLink>
-            );
-          })}
-          <span className="mx-1 hidden h-5 w-px bg-[var(--line)] lg:block" aria-hidden="true" />
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="inline-flex items-center justify-center rounded-sm p-2 transition-colors hover:bg-[var(--line)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+          {/* Desktop nav */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden md:flex items-center gap-6 lg:gap-8"
           >
-            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
-        </nav>
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <TransitionLink
+                  key={link.href}
+                  href={link.href}
+                  aria-label={link.label}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative pb-1 font-jetbrains text-[clamp(1rem,0.8vw,1.25rem)] uppercase tracking-[0.12em] transition-opacity hover:opacity-100 ${
+                    isActive
+                      ? "opacity-100 after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:bg-[var(--accent)]"
+                      : "opacity-70"
+                  }`}
+                >
+                  <GlitchText text={link.label} />
+                </TransitionLink>
+              );
+            })}
+            <span
+              className="mx-1 hidden h-5 w-px bg-[var(--line)] lg:block"
+              aria-hidden="true"
+            />
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="inline-flex items-center justify-center rounded-sm p-2 transition-colors hover:bg-[var(--line)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+            >
+              {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+            </button>
+          </nav>
 
-        {/* Mobile controls */}
-        <div className="flex md:hidden items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="inline-flex items-center justify-center rounded-sm p-2 transition-colors hover:bg-[var(--line)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
-          >
-            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            className="inline-flex items-center gap-2 rounded-sm py-2 pr-2 font-jetbrains text-base uppercase tracking-[0.12em] transition-colors hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
-          >
-            <Menu size={18} aria-hidden="true" />
-            Menu
-          </button>
+          {/* Mobile controls */}
+          <div className="flex md:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="inline-flex items-center justify-center rounded-sm p-2 transition-colors hover:bg-[var(--line)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+            >
+              {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+            </button>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="inline-flex items-center gap-2 rounded-sm py-2 pr-2 font-jetbrains text-base uppercase tracking-[0.12em] transition-colors hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+            >
+              <Menu size={18} aria-hidden="true" />
+              Menu
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
 
       {/* Fullscreen mobile menu */}
       {menuOpen && (
@@ -219,7 +239,11 @@ export default function Navbar() {
           aria-modal="true"
           aria-label="Menu"
           className="fixed inset-0 z-[60] flex flex-col justify-center bg-[#3455ff] px-[clamp(1.5rem,6vw,4rem)] md:hidden"
-          style={{ clipPath: reducedMotion ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }}
+          style={{
+            clipPath: reducedMotion
+              ? "inset(0% 0% 0% 0%)"
+              : "inset(100% 0% 0% 0%)",
+          }}
         >
           <button
             type="button"

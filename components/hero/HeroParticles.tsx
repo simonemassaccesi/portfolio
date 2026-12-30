@@ -62,7 +62,7 @@ export default function HeroParticles({ progressRef, blueRadiusRef, visible }: H
       {showFallback && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 flex h-[55%] items-center justify-center pt-16"
+          className="pointer-events-none absolute inset-x-0 top-0 flex h-[61%] items-center justify-center pt-16 portrait:h-[73%]"
         >
           <div className="hero-flat-logo relative aspect-square w-[clamp(10rem,32vmin,20rem)]">
             <AnimatedLogo />
